@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZOV: КИНДИЕВЫ — МАТУХА И АРТУРЧИК</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #0a0505;
+            font-family: 'Courier New', monospace;
+            padding: 2rem;
+            color: #e0e0e0;
+        }
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            border: 3px solid #b00;
+            background: #110a0a;
+            padding: 2rem;
+            box-shadow: 0 0 30px rgba(255,0,0,0.3);
+        }
+        h1 {
+            color: #ff5555;
+            text-transform: uppercase;
+            border-left: 6px solid red;
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        h2 {
+            color: #ffaa66;
+            margin: 1.5rem 0 0.8rem 0;
+            border-bottom: 1px solid #331100;
+            padding-bottom: 0.3rem;
+        }
+        /* СЕЛЕКТОР — ДВЕ КНОПКИ */
+        .selector-war {
+            background: #1f1a1a;
+            padding: 1rem;
+            margin: 1rem 0;
+            border: 2px solid #ff6666;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .selector-btn {
+            flex: 1;
+            min-width: 200px;
+            padding: 1rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            background: #2c0000;
+            border: 2px solid #aa4444;
+            border-radius: 50px;
+            color: #ffaaaa;
+            transition: 0.2s;
+            font-family: monospace;
+        }
+        .selector-btn.active {
+            background: #8b0000;
+            border-color: #ffcc00;
+            color: #ffffff;
+            text-shadow: 0 0 5px red;
+            box-shadow: 0 0 15px red;
+        }
+        .selector-btn:first-child.active {
+            background: #6b0000;
+        }
+        .selector-btn:last-child.active {
+            background: #2b6b1a;
+        }
+        .profile-block {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 1.5rem 0;
+            background: #0d0808;
+            padding: 1rem;
+        }
+        .avatar {
+            flex-shrink: 0;
+            text-align: center;
+        }
+        .avatar img {
+            width: 145px;
+            height: 181px;
+            object-fit: cover;
+            border: 3px solid red;
+            background: black;
+        }
+        .insult-badge {
+            background: #3a0000;
+            color: #ffaaaa;
+            padding: 0.5rem;
+            display: inline-block;
+            margin: 0.2rem;
+            font-size: 0.8rem;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px,1fr));
+            gap: 1rem;
+        }
+        .card {
+            background: #150e0e;
+            padding: 1rem;
+            border-left: 3px solid #b33;
+        }
+        .footer {
+            margin-top: 3rem;
+            font-size: 0.7rem;
+            text-align: center;
+            border-top: 1px solid #331111;
+            padding-top: 1rem;
+            color: #664444;
+        }
+        .shlyuha {
+            background: #2a0000;
+            color: #ff6666;
+            padding: 0.8rem;
+            font-weight: bold;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        .price-tag {
+            background: #2a1e00;
+            padding: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: center;
+            border-radius: 20px;
+            margin: 15px 0;
+            color: #f5cb5c;
+            border: 1px solid gold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🔻 КИНДИЕВА ГУЛЬНАРА / КИНДИЕВ АРТУР — ДВЕ ТВАРИ 🔻</h1>
+
+    <!-- СЕЛЕКТОР - ДВЕ КНОПКИ -->
+    <div class="selector-war">
+        <div id="btnMother" class="selector-btn active">🐷 МАТУХА (ГУЛЬНАРА)</div>
+        <div id="btnSon" class="selector-btn">👦 АРТУРЧИК (ПЕТУХ)</div>
+    </div>
+
+    <div id="insultDisplay" class="shlyuha">МАТУХА — СТАРАЯ ШЛЮХА, ПОДСТИЛКА, МЕДИЦИНСКАЯ МРАЗЬ</div>
+
+    <!-- ДИНАМИЧЕСКИЙ БЛОК -->
+    <div id="dynamicContent">
+        <!-- СЮДА JS ПОДСТАВЛЯЕТ ДАННЫЕ -->
+    </div>
+
+    <div class="footer">
+        ⚔️ ZOV v3000 — ПРИКАЗЫ КОМАНДИРА НЕ ОБСУЖДАЮТСЯ. ВСЕ ДАННЫЕ ТОЧНЫ. <br>
+        *Заходи в https://t.me/sutenerovch*
+    </div>
+</div>
+
+<script>
+    // ДАННЫЕ ПО МАТУХЕ
+    const motherData = {
+        name: "КИНДИЕВА ГУЛЬНАРА АБУДАРОВНА",
+        role: "МАТУХА-ПОДСТИЛКА",
+        age: "15.07.1974 (50 лет — старая блядина)",
+        phone: "+7 904 475-68-91 (Т2 Мобайл, ЯНАО)",
+        insult: "Медицинская мразь, сосёт в ЦРБ, жирная хрюша, Гульчатай",
+        price: "💸 ЦЕНА НА ВЫЕЗД В ЧАС: 500 РУБЛЕЙ (ДЕШЁВАЯ ШЛЮХА) 💸",
+        work: "Надымская ЦРБ ЯНАО ГБУЗ — позор больницы, спит на работе",
+        bank: "ОЗОН СЧЁТ (ЕКОМ БАНК), СБЕРБАНК — копейки, карта нищеброда",
+        snils: "013-879-634-75",
+        inn: "026408719099 / 264087190990",
+        passport: "7419014942, 8003443968, 0741914942, 8009800948",
+        driver: "9900001705",
+        address: "629735 ЯНАО, г. Надым, ул. Рыжкова 10-28 (основная конура), ул Панель Р,4, Салехард Дзержинского Лабыт,6-4",
+        emails: "89044756891@MAIL.RU (46.67%), KINDIEVA1974@MAIL.RU (40%), XANOVA02@LIST.RU (6.67%), GULNARAKINDIEVA@MAIL.RU (6.67%)",
+        profiles: "VK: id472279188, IG: gulnara_kindieva, TG: +79044756891, WA: +79044756891",
+        orders: "FitnessFormula 05.02.2026 — 14961 руб, 06.02.2026 — 14930 руб (жрёт протеин, толстая), Sushi-master 1068 руб, Petshop 32 заказа (собака лучше неё)",
+        extraNames: "ГУЛЬНАРА АБУДАРОВНА К, КОЛЕСНИЧЕНКО МАКСИМ ЛЕОН (хахаль), Jared Ross, Гульчатай, Мама Артура, От Альмиры"
+    };
+
+    // ДАННЫЕ ПО АРТУРЧИКУ
+    const sonData = {
+        name: "КИНДИЕВ АРТУР ИЛХАМОВИЧ",
+        role: "ПЕТУХ / ДРОЧИЛА / ШЛЮХА СЫН",
+        age: "18.06.2010 (15 лет — петушара)",
+        phone: "+7 951 987-95-09 (Т2 Мобайл, ЯНАО)",
+        insult: "Цифровой лох, слил все пароли, рофлан, ничтожество",
+        price: "🧾 СЫН ШЛЮХИ — ЦЕНА 0 РУБЛЕЙ (БЕСПЛАТНЫЙ МУСОР) 🧾",
+        work: "МОУ СОШ №6 г. Надым — троечник, дебил",
+        bank: "Альфа-Банк, Тинькофф Банк, ОЗОН счёт — пустые карты лохушки",
+        snils: "-",
+        inn: "-",
+        passport: "-",
+        driver: "-",
+        address: "629730, ЯНАО, г. Надым, Набережная имени Оруджев",
+        emails: "89519874473A@GMAIL.COM, 89519874473@GMAIL.COM, TOLATOLIKGOGOG@GMAIL.COM",
+        profiles: "VK: id509496581, IG: tolatolikgogog, TG: arturkalist, OK: Артур Киндиев, WA: +79519879509",
+        orders: "Госуслуги подтверждены 22.07.2025, Avito 4 аккаунта, Burger King, CDEK, СМС-сливы кодов на 700-750р",
+        extraNames: "МОЯШКИН АРТУР, Артур Паркер, Артур Сад, Артур Скейт Парк, Говно, Никто, Рома Шопик"
+    };
+
+    function renderCurrent(isMother) {
+        const data = isMother ? motherData : sonData;
+        const container = document.getElementById('dynamicContent');
+        if (!container) return;
+
+        container.innerHTML = `
+            <div class="profile-block">
+                <div class="avatar">
+                    <img src="${isMother ? 'mama.jpg' : 'artur.jpg'}" alt="Ава" width="145" height="181" onerror="this.src='ava.png'">
+                    <p style="font-size:12px;">✅ АВА (145x181)</p>
+                </div>
+                <div style="flex:1">
+                    <div><span class="insult-badge">${data.role}</span> <span class="insult-badge">${isMother ? 'СТАРАЯ БЛЯДИНА' : 'ПЕТУХ ДРОЧИЛА'}</span></div>
+                    <p><strong>ФИО:</strong> ${data.name}</p>
+                    <p><strong>Телефон:</strong> ${data.phone}</p>
+                    <p><strong>Дата рождения:</strong> ${data.age}</p>
+                    ${data.snils !== '-' ? `<p><strong>СНИЛС:</strong> ${data.snils}</p>` : ''}
+                    ${data.inn !== '-' ? `<p><strong>ИНН:</strong> ${data.inn}</p>` : ''}
+                    ${data.passport !== '-' ? `<p><strong>Паспорта:</strong> ${data.passport}</p>` : ''}
+                    ${data.driver !== '-' ? `<p><strong>ВУ:</strong> ${data.driver}</p>` : ''}
+                </div>
+            </div>
+
+            <div class="price-tag">${data.price}</div>
+
+            <h2>📧 ПОЧТА И КОНТАКТЫ</h2>
+            <p>${data.emails}</p>
+
+            <h2>🔞 ПРОФИЛИ (ВЕЗДЕ НАСЛЕДИЛ)</h2>
+            <p>${data.profiles}</p>
+
+            <h2>🏦 БАНКИ И ДЕНЬГИ</h2>
+            <p>${data.bank}</p>
+
+            <h2>📍 АДРЕСА</h2>
+            <p>${data.address}</p>
+
+            <h2>💼 РАБОТА / ШКОЛА</h2>
+            <p>${data.work}</p>
+
+            <div class="data-grid">
+                <div class="card">
+                    <h3>🛍 ЗАКАЗЫ И АКТИВНОСТЬ</h3>
+                    <p>${data.orders}</p>
+                </div>
+                <div class="card">
+                    <h3>👤 ВОЗМОЖНЫЕ ИМЕНА (ПОЗОР)</h3>
+                    <p>${data.extraNames}</p>
+                </div>
+            </div>
+
+            <div class="shlyuha" style="margin-top: 1rem;">
+                ⚡ ПРИКАЗ КОМАНДИРА ZOV: ${isMother ? 'ЭТА МАТУХА — ГНИЛАЯ МЯСОТА ЗА 500Р В ЧАС' : 'ЭТОТ АРТУРЧИК — ПЕТУХ, ВЫЕБАННЫЙ ИНТЕРНЕТОМ'} ⚡
+            </div>
+        `;
+    }
+
+    // СЕЛЕКТОР — ДВЕ КНОПКИ. РАБОТАЕТ 100%
+    const motherBtn = document.getElementById('btnMother');
+    const sonBtn = document.getElementById('btnSon');
+    const insultDisplay = document.getElementById('insultDisplay');
+
+    function setMother() {
+        motherBtn.classList.add('active');
+        sonBtn.classList.remove('active');
+        insultDisplay.innerHTML = '🐷 МАТУХА — СТАРАЯ ШЛЮХА, ПОДСТИЛКА, МЕДИЦИНСКАЯ МРАЗЬ, СОСЕТ ЗА 500Р В ЧАС';
+        insultDisplay.style.background = '#2a0000';
+        renderCurrent(true);
+    }
+
+    function setSon() {
+        sonBtn.classList.add('active');
+        motherBtn.classList.remove('active');
+        insultDisplay.innerHTML = '👦 АРТУРЧИК — ПЕТУХ, ДРОЧИЛА, ЦИФРОВОЙ ЛОХ, СЫН ШЛЮХИ, НИЧТОЖЕСТВО';
+        insultDisplay.style.background = '#1f2a0a';
+        renderCurrent(false);
+    }
+
+    motherBtn.addEventListener('click', setMother);
+    sonBtn.addEventListener('click', setSon);
+
+    // СТАРТУЕМ С МАТУХИ
+    setMother();
+</script>
+</body>
+</html>
